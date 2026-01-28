@@ -1,1 +1,39 @@
-# go-pgx-ch
+# Golang - PostgreSQL with PGX in Go: Step-by-Step Tutorial
+
+## Links
+
+[Docs](https://pkg.go.dev/github.com/jackc/pgx/v5)
+[Github](https://github.com/jackc/pgx)
+[YouTube](https://www.youtube.com/watch?v=LSFCmSQc5R8)
+
+## Setup
+
+```sh
+go mod init github.com/mariolazzari/go-pgx-ch
+go get github.com/jackc/pgx/v5
+```
+
+## Database tables
+
+```sql
+CREATE TABLE IF NOT EXISTS authors (
+	id SERIAL PRIMARY KEY,
+	name TEXT NOT NULL,
+	email TEXT UNIQUE NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS books (
+	id SERIAL PRIMARY KEY,
+	title TEXT NOT NULL,
+	author_id INTEGER REFERENCES authors(id),
+	published_year INTEGER,
+	genre TEXT
+);
+
+CREATE TABLE IF NOT EXISTS members (
+	id SERIAL PRIMARY KEY,
+	name TEXT NOT NULL,
+	email TEXT UNIQUE NOT NULL,
+	join_date DATE NOT NULL DEFAULT CURRENT_DATE
+);
+```
