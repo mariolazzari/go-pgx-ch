@@ -128,3 +128,6 @@ go mod tidy
 air init
 air
 ```
+
+## Exec insert
+
